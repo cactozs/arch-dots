@@ -2,15 +2,15 @@
 
 layout {
     focus-ring {
-        active-gradient from="#fe801966" to="#b8bb2666" angle=180
-        inactive-gradient from="#a89984b3" to="#282828b3" angle=45 relative-to="workspace-view"
+        active-gradient from="#ffb59766" to="#fdb69a66" angle=180
+        inactive-gradient from="#dec0b5b3" to="#1b110db3" angle=45 relative-to="workspace-view"
     }
 
     border {
-        active-color "#fe8019ff"
-        inactive-color "#fe801959"
-        urgent-color "#fb4934ff"
-        active-gradient from="#fe801966" to="#b8bb2666" angle=150
-        inactive-gradient from="#a89984b3" to="#282828b3" angle=150
+        active-color "#ffb597ff"
+        inactive-color "#ffb59759"
+        urgent-color "#ffb4abff"
+        active-gradient from="#ffb59766" to="#fdb69a66" angle=150
+        inactive-gradient from="#dec0b5b3" to="#1b110db3" angle=150
     }
 }

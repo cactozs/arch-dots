@@ -3,7 +3,7 @@ hotkey-overlay {
     skip-at-startup
 }
 
-prefer-no-csd
+// prefer-no-csd
 
 screenshot-path "~/Pictures/Screenshots/%Y.%m.%d-%H:%M:%S.png"
 

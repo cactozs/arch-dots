@@ -2,36 +2,31 @@ binds {
     Mod+Slash { show-hotkey-overlay; }
 
     Mod+T hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
-    Mod+A repeat=false hotkey-overlay-title="Launcher: Quickshell" { spawn-sh "qs ipc call launcher toggleOn $(niri msg --json focused-output | jq -r .name)"; }
-    Mod+V repeat=false hotkey-overlay-title="Clipboard: Quickshell" { spawn-sh "qs ipc call clipboard toggleOn $(niri msg --json focused-output | jq -r .name)"; }
-    Mod+N repeat=false hotkey-overlay-title="Notification Center: Quickshell" { spawn-sh "qs ipc call center toggleOn $(niri msg --json focused-output | jq -r .name)"; }
-    Mod+Ctrl+W repeat=false hotkey-overlay-title="Wallpaper: Quickshell" { spawn-sh "qs ipc call wallpaper toggleOn $(niri msg --json focused-output | jq -r .name)"; }
+    Mod+A repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs ipc call launcher toggleOn $(niri msg --json focused-output | jq -r .name)"; }
+    Mod+V repeat=false hotkey-overlay-title="Clipboard" { spawn-sh "qs ipc call clipboard toggleOn $(niri msg --json focused-output | jq -r .name)"; }
+    Mod+N repeat=false hotkey-overlay-title="Notifications" { spawn-sh "qs ipc call notifs toggleOn $(niri msg --json focused-output | jq -r .name)"; }
+    Mod+Ctrl+W repeat=false hotkey-overlay-title="Wallpaper" { spawn-sh "qs ipc call wallpaper toggleOn $(niri msg --json focused-output | jq -r .name)"; }
+    Mod+S repeat=false hotkey-overlay-title="Quick Settings" { spawn-sh "qs ipc call quicksettings toggleOn $(niri msg --json focused-output | jq -r .name)"; }
     Mod+Shift+N repeat=false hotkey-overlay-title="Toggle Do Not Disturb" { spawn "qs" "ipc" "call" "notifs" "toggleDnd"; }
     Mod+Alt+V hotkey-overlay-title="Wipe Cliphist" { spawn "cliphist" "wipe"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "qs" "ipc" "call" "lock" "lock"; }
-    Mod+P repeat=false hotkey-overlay-title="Toggle Quickshell Bar" { spawn "qs" "ipc" "call" "bar" "toggle"; }
+    Mod+P repeat=false hotkey-overlay-title="Toggle Bar" { spawn "qs" "ipc" "call" "bar" "toggle"; }
 
-    // Example volume keys mappings for PipeWire & WirePlumber.
-    // The allow-when-locked=true property makes them work even when the session is locked.
-    // Using spawn-sh allows to pass multiple arguments together with the command.
-    // "-l 1.0" limits the volume to 100%.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    // Volume: adjust via wpctl; Audio service detects changes and shows OSD.
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
-    // Example media keys mapping using playerctl.
-    // This will work with any MPRIS-enabled media player.
+    // Media keys.
     XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
-    // Example brightness key mappings for brightnessctl.
-    // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
-    // but you need to manually put each argument in separate "" quotes.
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    // Brightness: adjust via brightnessctl; Brightness service polls and shows OSD.
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "brightnessctl set 5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl set 5%-"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,

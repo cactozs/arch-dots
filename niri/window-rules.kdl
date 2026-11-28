@@ -32,6 +32,19 @@ window-rule {
     clip-to-geometry true
 }
 
+// QuickShell floating windows (titles set in QML).
+window-rule {
+    match title="^Settings$"
+    match title="^Wallpaper Manager$"
+    match title="^System Monitor$"
+    opacity 1.0
+    background-effect {
+        blur true
+    }
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
 animations {
     slowdown 1.0
 }
