@@ -1,0 +1,19 @@
+# Window rules are applied in order; later rules override earlier ones.
+[[window_rule]]
+opacity = 0.9
+blur = true
+
+[[window_rule]]
+match.app_id = ["helium", "ai.storyteller.figcraft"]
+opacity = 1.0
+blur = false
+
+[[window_rule]]
+match.app_id = "brave-browser-nightly"
+default_maximize_to_edges = true
+
+[[window_rule]]
+match.title = ["^Settings$", "^Wallpaper Manager$", "^System Monitor$"]
+opacity = 1.0
+blur = true
+corner_radius = 12

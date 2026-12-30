@@ -1,0 +1,19 @@
+[general]
+autostart = [
+  "awww-daemon",
+  "wl-paste --type text --watch cliphist store",
+  "wl-paste --type image --watch cliphist store",
+  "quickshell",
+  "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+]
+# niri: hotkey-overlay skip-at-startup
+show_cheatsheet = false
+
+[overview]
+zoom = 0.71
+
+[hot_corners.top_left]
+enabled = true
+# niri defaults to the top-left hot corner and toggles the overview immediately
+action = "overview-toggle"
+delay_ms = 0

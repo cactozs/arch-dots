@@ -1,0 +1,8 @@
+[layout]
+mode = "scrolling"
+gap = 7
+extent_presets = [0.3, 0.5, 1.0]
+
+[layout.scrolling]
+default_extent_fraction = 1.0
+center_focused = "never"

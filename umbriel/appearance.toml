@@ -1,0 +1,34 @@
+[appearance]
+border_width = 2
+corner_radius = 3
+# niri: prefer-no-csd is not enabled (default false)
+prefer_no_csd = false
+# niri has no drag fade; keep windows at their configured opacity
+drag_opacity = 1.0
+
+[appearance.shadow]
+enabled = true
+offset_x = 0
+offset_y = 0
+softness = 20
+
+[appearance.blur]
+enabled = true
+# Ignore client ext_background_effect_v1 requests; they can disable rule blur.
+client_requests = false
+# Blur live scene content, not only the wallpaper.
+optimized = false
+passes = 5
+radius = 3
+noise = 0.02
+brightness = 1.0
+contrast = 1.0
+saturation = 1.5
+
+[colors]
+shadow = "#00000077"
+
+[colors.border]
+focused = "#ffb2b9ff"
+unfocused = "#a08182ff"
+outer = "#1a1a1fff"

@@ -1,0 +1,16 @@
+[input.keyboard]
+layout = "us,ru"
+options = "grp:win_space_toggle"
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = -0.73
+
+[input.cursor]
+theme = "breeze_cursors"
+size = 21
+hide_timeout_ms = 6000
