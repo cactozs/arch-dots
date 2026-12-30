@@ -1,0 +1,311 @@
+# Umbriel config, mapped from ~/.config/niri/*.kdl
+
+[general]
+autostart = [
+  "awww-daemon",
+  "wl-paste --type text --watch cliphist store",
+  "wl-paste --type image --watch cliphist store",
+  "quickshell",
+  "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+]
+# niri: hotkey-overlay skip-at-startup
+show_cheatsheet = false
+
+[environment]
+QT_QPA_PLATFORMTHEME = "qt6ct"
+GTK_THEME = "Ember"
+
+[output."eDP-1"]
+mode = "1920x1080@144"
+scale = 1.0
+transform = "normal"
+position = [1280, 0]
+
+[input.keyboard]
+layout = "us,ru"
+options = "grp:win_space_toggle"
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = -0.73
+
+[input.cursor]
+theme = "breeze_cursors"
+size = 21
+hide_timeout_ms = 6000
+
+[layout]
+mode = "scrolling"
+gap = 7
+extent_presets = [0.3, 0.5, 1.0]
+
+[layout.scrolling]
+default_extent_fraction = 1.0
+center_focused = "never"
+
+[appearance]
+border_width = 2
+corner_radius = 3
+# niri: prefer-no-csd is not enabled (default false)
+prefer_no_csd = false
+# niri has no drag fade; keep windows at their configured opacity
+drag_opacity = 1.0
+
+[appearance.shadow]
+enabled = true
+offset_x = 0
+offset_y = 0
+softness = 20
+
+[appearance.blur]
+enabled = true
+# Ignore client ext_background_effect_v1 requests; they can disable rule blur.
+client_requests = false
+# Blur live scene content, not only the wallpaper.
+optimized = false
+passes = 5
+radius = 3
+noise = 0.02
+brightness = 1.0
+contrast = 1.0
+saturation = 1.5
+
+[colors]
+shadow = "#00000077"
+
+[colors.border]
+focused = "#ffb2b9ff"
+unfocused = "#a08182ff"
+outer = "#1a1a1fff"
+
+[overview]
+zoom = 0.71
+
+[hot_corners.top_left]
+enabled = true
+# niri defaults to the top-left hot corner and toggles the overview immediately
+action = "overview-toggle"
+delay_ms = 0
+
+# Window rules are applied in order; later rules override earlier ones.
+[[window_rule]]
+opacity = 0.9
+blur = true
+
+[[window_rule]]
+match.app_id = ["helium", "ai.storyteller.figcraft"]
+opacity = 1.0
+blur = false
+
+[[window_rule]]
+match.app_id = "brave-browser-nightly"
+default_maximize_to_edges = true
+
+[[window_rule]]
+match.title = ["^Settings$", "^Wallpaper Manager$", "^System Monitor$"]
+opacity = 1.0
+blur = true
+corner_radius = 12
+
+# Niri animations (effective slowdown is 1.0 from window-rules.kdl)
+[animation.windows_in]
+enabled = true
+duration_ms = 150
+# ease-out-expo
+curve = "0.16,1,0.3,1"
+style = "popin"
+scale = 0.5
+
+[animation.windows_out]
+enabled = true
+duration_ms = 150
+# ease-out-quad
+curve = "0.5,1,0.89,1"
+style = "popin"
+scale = 0.8
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,800"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,800"
+
+# Niri applies window-rule opacity/blur immediately on focus change
+[animation.windows_opacity]
+enabled = false
+
+[animation.workspaces]
+enabled = true
+style = "slide"
+curve = "spring:1,1000"
+
+[animation.overview]
+enabled = true
+curve = "spring:1,800"
+workspace_curve = "spring:1,1000"
+
+# Niri border colors switch immediately
+[animation.border]
+enabled = false
+
+[keybinds]
+# Hotkey overlay / launcher panels
+"Mod+Slash" = "cheatsheet-toggle"
+"Mod+T" = "spawn foot"
+"Mod+A" = { action = "spawn qs ipc call launcher toggleOn $(umbriel outputs --json | jq -r '.[] | select(.focused) | .name' | head -n 1)", repeat = false }
+"Mod+V" = { action = "spawn qs ipc call clipboard toggleOn $(umbriel outputs --json | jq -r '.[] | select(.focused) | .name' | head -n 1)", repeat = false }
+"Mod+N" = { action = "spawn qs ipc call notifs toggleOn $(umbriel outputs --json | jq -r '.[] | select(.focused) | .name' | head -n 1)", repeat = false }
+"Mod+Ctrl+W" = { action = "spawn qs ipc call wallpaper toggleOn $(umbriel outputs --json | jq -r '.[] | select(.focused) | .name' | head -n 1)", repeat = false }
+"Mod+S" = { action = "spawn qs ipc call quicksettings toggleOn $(umbriel outputs --json | jq -r '.[] | select(.focused) | .name' | head -n 1)", repeat = false }
+"Mod+Shift+N" = { action = "spawn qs ipc call notifs toggleDnd", repeat = false }
+"Mod+Alt+V" = "spawn cliphist wipe"
+"Super+Alt+L" = "spawn qs ipc call lock lock"
+"Mod+P" = { action = "spawn qs ipc call bar toggle", repeat = false }
+"Mod+Shift+S" = { action = "spawn qs ipc call ocr startOn $(umbriel outputs --json | jq -r '.[] | select(.focused) | .name' | head -n 1)", repeat = false }
+
+# Volume / media / brightness
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl set 5%+", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl set 5%-", allow_when_locked = true }
+
+# Overview / window / session
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Ctrl+Alt+Delete" = "session-quit skip-confirmation"
+"Mod+Shift+P" = "dpms-off"
+
+# Focus
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+# Move within / across columns
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+L" = "column-move-right"
+
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# Focus / move across outputs
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+Down" = "output-focus-down"
+"Mod+Shift+Up" = "output-focus-up"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+H" = "output-focus-left"
+"Mod+Shift+J" = "output-focus-down"
+"Mod+Shift+K" = "output-focus-up"
+"Mod+Shift+L" = "output-focus-right"
+
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# Workspaces
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+I" = "column-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+
+# Wheel
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+# Workspace indices
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Ctrl+1" = "column-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "column-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "column-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "column-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "column-move-to-workspace --index 5"
+"Mod+Ctrl+6" = "column-move-to-workspace --index 6"
+"Mod+Ctrl+7" = "column-move-to-workspace --index 7"
+"Mod+Ctrl+8" = "column-move-to-workspace --index 8"
+"Mod+Ctrl+9" = "column-move-to-workspace --index 9"
+
+# Columns
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Comma" = "window-consume-from-right"
+# Niri expels the bottom window of the focused column to the right;
+# Umbriel has no exact expel-only action, so this is the closest equivalent.
+"Mod+Period" = "window-consume-or-expel-right"
+
+# Width / height
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
+"Mod+Ctrl+R" = "window-set-secondary-extent 1.0"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent 0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent 0.1"
+
+# Window state
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+M" = "window-toggle-maximize-to-edges"
+"Mod+C" = "column-center"
+"Mod+W" = "window-toggle-floating"
+"Mod+Shift+W" = "window-focus-switch-floating"
+
+# Unsupported in Umbriel 1.1.0:
+#   Mod+Ctrl+F  (niri: expand-column-to-available-width)
+#   Mod+Ctrl+C  (niri: center-visible-columns)
+#   Print / Ctrl+Print / Alt+Print (niri screenshot actions; no screenshot config/actions)
